@@ -1,0 +1,137 @@
+:root {
+  color-scheme: dark;
+  --background: #141824;
+  --text: #f7ede0;
+  --muted: #c4bdbe;
+  --accent: #f0b887;
+  --rule: #3c3e4b;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: min(100% - 6rem, 86rem);
+  margin: 0 auto;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.6 var(--sans);
+}
+
+a { color: inherit; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font: 1.65rem/1.2 var(--serif);
+  text-decoration: none;
+}
+
+.star { color: var(--accent); font-size: .9rem; }
+.context-link { color: var(--muted); font-size: .875rem; text-underline-offset: .3em; }
+
+.edition {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  grid-template-areas: "heading art" "poem art";
+  grid-template-rows: 1fr 1.37fr;
+  gap: 1.75rem clamp(2.5rem, 5vw, 5rem);
+  padding: clamp(2.5rem, 5vw, 5rem) 0;
+}
+
+.edition-heading { grid-area: heading; align-self: end; }
+
+.edition-date {
+  margin: 0 0 1.2rem;
+  color: var(--accent);
+  font-size: .875rem;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(3rem, 5.2vw, 5.25rem)/.98 var(--serif);
+  letter-spacing: -.055em;
+}
+
+.poem {
+  grid-area: poem;
+  font: clamp(1.05rem, 1.58vw, 1.35rem)/1.53 var(--serif);
+  color: var(--muted);
+}
+
+.poem p { margin: 0; }
+.poem p + p { margin-top: 1em; }
+.artwork { grid-area: art; align-self: center; margin: 0; }
+
+.artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #676373;
+  background: #222b42;
+}
+
+figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.context {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  padding: 1.75rem 0 2rem;
+  border-block: 1px solid var(--rule);
+}
+
+.context h2 { margin: 0; font: 400 1.5rem/1.3 var(--serif); }
+.context p { max-width: 62ch; margin: 0; color: var(--muted); }
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.15rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+}
+
+.sources a { color: var(--accent); text-underline-offset: .25em; }
+.sources a:hover { color: var(--text); }
+.footer { padding: 1.1rem 0 1.5rem; color: var(--muted); font-size: .8125rem; }
+.footer span { margin-inline: .35rem; }
+
+@media (max-width: 52rem) {
+  body { width: min(100% - 3rem, 42rem); }
+  .edition {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "art" "poem";
+    grid-template-rows: auto;
+  }
+  .edition-date { margin-bottom: .75rem; }
+  .title-break { display: none; }
+  .context { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+}
+
+@media (max-width: 24rem) {
+  body { width: calc(100% - 2rem); }
+  .wordmark { font-size: 1.3rem; }
+  .context-link { font-size: .8125rem; }
+}
