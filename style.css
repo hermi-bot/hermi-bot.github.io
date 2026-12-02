@@ -5,8 +5,23 @@
   --muted: #c4bdbe;
   --accent: #f0b887;
   --rule: #3c3e4b;
+  --art-border: #676373;
+  --art-background: #222b42;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: system-ui, sans-serif;
+}
+
+:root:lang(zh-CN) {
+  color-scheme: light;
+  --background: #faf6ee;
+  --text: #2f241d;
+  --muted: #5f4b3c;
+  --accent: #933c26;
+  --rule: #d3c3af;
+  --art-border: #c5ac91;
+  --art-background: #e6d3b8;
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -68,12 +83,20 @@ h1 {
   letter-spacing: -.055em;
 }
 
+h1:lang(zh-CN) {
+  font-size: clamp(2.35rem, 3.8vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .01em;
+}
+
 .poem {
   grid-area: poem;
   font: clamp(1.05rem, 1.58vw, 1.35rem)/1.53 var(--serif);
   color: var(--muted);
 }
 
+.poem:lang(zh-CN) { line-height: 1.8; }
 .poem p { margin: 0; }
 .poem p + p { margin-top: 1em; }
 .artwork { grid-area: art; align-self: center; margin: 0; }
@@ -82,8 +105,8 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid #676373;
-  background: #222b42;
+  border: 1px solid var(--art-border);
+  background: var(--art-background);
 }
 
 figcaption {
@@ -117,6 +140,37 @@ figcaption {
 .sources a:hover { color: var(--text); }
 .footer { padding: 1.1rem 0 1.5rem; color: var(--muted); font-size: .8125rem; }
 .footer span { margin-inline: .35rem; }
+.footer a { color: var(--accent); text-underline-offset: .25em; }
+.site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.site-footer > span { margin: 0; }
+.site-footer a { font-size: .875rem; }
+
+.edition-index {
+  max-width: 62rem;
+  min-height: 45vh;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+}
+
+.edition-list {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.edition-list li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.edition-list time { min-width: 9rem; color: var(--muted); font-size: .875rem; }
+.edition-list a { font: 1.4rem/1.35 var(--serif); text-underline-offset: .25em; }
+.edition-list a:lang(en) { font-family: Georgia, serif; }
 
 @media (max-width: 52rem) {
   body { width: min(100% - 3rem, 42rem); }
